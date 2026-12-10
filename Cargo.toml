@@ -1,0 +1,27 @@
+[package]
+name = "visual-prompt-studio"
+version = "1.2.0"
+edition = "2021"
+description = "Native Pure-Rust visual directing, guide board, and cutout studio"
+
+[[bin]]
+name = "VisualPromptStudio"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+arboard = "3"
+rfd = "0.15"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
